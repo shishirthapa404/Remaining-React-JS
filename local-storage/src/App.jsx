@@ -1,18 +1,32 @@
+import { useState } from "react";
+import axios from "axios";
 
 const App = () => {
-  
-  const getData = async ()=>{
-    const response = await fetch('https://jsonplaceholder.typicode.com/users')
-    const data = await response.json();
-    console.log(data)
+  const [Data, setData] = useState([]);
 
-  }
-  
+  const getData = async () => {
+    const response = await axios.get(
+      "https://jsonplaceholder.typicode.com/photos",
+    );
+
+    setData(response.data);
+    console.log(response.data);
+  };
+
   return (
-    <div className="bg-gray-700 h-screen w-screen">
-      <button onClick={getData} className="bg-amber-500 p-3 rounded-2xl">Get Data</button>
-    </div>
-  )
-}
+    <div>
+      <button onClick={getData} className="bg-gray-700 p-2 rounded-2xl m-10">
+        Click Me
+      </button>
 
-export default App
+      {Data.map((item) => (
+        <div key={item.id}>
+          <h2>{item.title}</h2>
+          <img src={item.thumbnailUrl} alt={item.title} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default App;
