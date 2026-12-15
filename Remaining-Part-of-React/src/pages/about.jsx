@@ -1,10 +1,10 @@
 
-const about = () => {
+const About = () => {
   return (
     <div>
-        <h2 className="text-3xl font-bold underline">About Us..</h2>
+        <h2 className="text-3xl font-bold underline">About Page</h2>
     </div>
   )
 }
 
-export default about
+export default About
